@@ -1,0 +1,18 @@
+If Google Apps Script shows: SyntaxError: Unexpected token '<' on line 1
+--------------------------------------------------------------------------------
+That almost always means HTML was pasted instead of JavaScript.
+
+DO:
+- Open the file Code.gs in Cursor/VS Code (or Notepad).
+- Select ALL text in that file only (first line should start with /** or var).
+- Paste into the Apps Script editor (replace everything in Code.gs).
+
+DO NOT paste:
+- index.html or any file starting with <!DOCTYPE or <html
+- Content copied from a web page or email (can hide HTML tags)
+- The SETUP.md file (Markdown is not valid Apps Script)
+
+After pasting, line 1 in Apps Script should look like:
+  /**
+NOT like:
+  <!DOCTYPE html>

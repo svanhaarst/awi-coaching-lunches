@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Sign up for AWI Women Coaching Lunches — small-group coaching sessions." />
+    <title>AWI Women Coaching Lunches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="hero" aria-label="Banner">
+      <!-- Hero image path: edit HERO_IMAGE in js/config.js -->
+      <div class="hero__media" role="img" aria-label="Coaching lunches banner"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">AWI</p>
+        <h1 class="hero__title">Women Coaching Lunches</h1>
+        <p class="hero__subtitle">Sign up to be a coach for a small, supportive group for an hour of connection!</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="intro" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Choose your session</h2>
+        <p class="intro__text">
+          Each lunch is limited to <strong id="intro-slot-count">5</strong> coaches. Pick one date (or more!), add your details, and you’re set. 
+        </p>
+      </section>
+
+      <div id="config-warning" class="banner banner--warn" hidden>
+        <strong>Setup needed:</strong> Open <code>js/config.js</code> and paste your Google Apps Script Web App URL into
+        <code>WEB_APP_URL</code>, then deploy the site or open this page via a local server.
+      </div>
+
+      <div id="file-protocol-warning" class="banner banner--warn" hidden>
+        <strong>Wrong way to open this page:</strong> You opened the HTML file from disk (<code>file://</code>). The signup
+        form cannot reach Google from here. Use a local server (e.g. Live Server in VS Code, or
+        <code>python -m http.server</code>) or host the folder on the web, then open the <code>http://</code> address.
+      </div>
+
+      <div id="load-error" class="banner banner--error" hidden></div>
+
+      <section class="sessions" id="sessions" aria-label="Sessions"></section>
+
+      <section class="signup" aria-labelledby="signup-heading">
+        <h2 id="signup-heading">Your details</h2>
+        <form id="signup-form" class="form" novalidate>
+          <div class="form__row">
+            <label class="form__label" for="name">Full name <span class="req">*</span></label>
+            <input
+              class="form__input"
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="120"
+              placeholder="Your name"
+            />
+            <p class="form__hint" id="name-hint" role="status"></p>
+          </div>
+          <p class="form__session-note" id="session-pick-note">Select a session above to continue.</p>
+          <button type="submit" class="btn btn--primary" id="submit-btn" disabled>Confirm registration</button>
+        </form>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>AWI Women Coaching Lunches · Questions? Reach out to Sophie, Lilian or Dewi.</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
